@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import Layout from './app/components/Layout';
+import Layout from './app/layout';
 import Login from './app/login/page';
 import Register from './app/register/page';
 import ResidentDashboard from './app/(dashboard)/resident/page';
@@ -15,7 +15,13 @@ import FeeManager from './app/(dashboard)/admin/fees/page';
 import InvoiceManager from './app/(dashboard)/list/invoices/page';
 import RegistrationManager from './app/(dashboard)/list/registrations/page';
 import ResidentRegistration from './app/(dashboard)/owner/page';
-import { User, Role } from './types';
+import ResidentVehicleRegistration from './app/(dashboard)/resident/vehicle-registration/page';
+// Parking Management imports
+import VehicleRegistrationManager from './app/(dashboard)/list/vehicle-registrations/page';
+import VehicleManager from './app/(dashboard)/list/vehicles/page';
+import AccessLogsManager from './app/(dashboard)/list/access-logs/page';
+import FaceAccessPage from './app/(dashboard)/list/face-access/page';
+import { User, Role } from './lib/types';
 import { getCurrentUser, logout } from './lib/authService';
 
 interface ProtectedRouteProps {
@@ -119,6 +125,14 @@ const App: React.FC = () => {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/resident/vehicle-registration"
+            element={
+              <ProtectedRoute user={user} allowedRoles={[Role.RESIDENT]}>
+                <ResidentVehicleRegistration user={user!} />
+              </ProtectedRoute>
+            }
+          />
 
           {/* Admin Routes */}
           <Route
@@ -174,6 +188,39 @@ const App: React.FC = () => {
             element={
               <ProtectedRoute user={user} allowedRoles={[Role.ADMIN]}>
                 <RequestManager />
+              </ProtectedRoute>
+            }
+          />
+          {/* Parking Management Routes */}
+          <Route
+            path="/list/vehicle-registrations"
+            element={
+              <ProtectedRoute user={user} allowedRoles={[Role.ADMIN]}>
+                <VehicleRegistrationManager />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/list/vehicles"
+            element={
+              <ProtectedRoute user={user} allowedRoles={[Role.ADMIN]}>
+                <VehicleManager />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/list/access-logs"
+            element={
+              <ProtectedRoute user={user} allowedRoles={[Role.ADMIN]}>
+                <AccessLogsManager />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/list/face-access"
+            element={
+              <ProtectedRoute user={user} allowedRoles={[Role.ADMIN]}>
+                <FaceAccessPage />
               </ProtectedRoute>
             }
           />

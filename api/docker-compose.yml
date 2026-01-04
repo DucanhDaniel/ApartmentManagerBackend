@@ -1,7 +1,6 @@
-# Xóa dòng "version: '3.8'" ở trên
 services:
   postgres-db:
-    image: postgres:15-alpine  # <-- Chỉ định rõ phiên bản (ví dụ: 15)
+    image: postgres:17-alpine  
     container_name: apartment_postgres
     environment:
       POSTGRES_USER: myuser

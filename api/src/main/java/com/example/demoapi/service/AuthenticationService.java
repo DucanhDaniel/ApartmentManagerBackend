@@ -106,11 +106,13 @@ public class AuthenticationService {
         String fullName = "System User";
         String avatar = null;
         Integer householdId = null;
+        Integer residentId = null;
 
         if (resident != null) {
             email = resident.getEmail();
             fullName = resident.getName();
             avatar = resident.getAvatar();
+            residentId = resident.getResidentid();
 
             // Lấy ID căn hộ nếu có
             if (resident.getApartment() != null) {
@@ -125,6 +127,7 @@ public class AuthenticationService {
                 .role(account.getRole())
                 .avatar(avatar)
                 .householdId(householdId)
+                .residentId(residentId)
                 .build();
 
         return LoginResponse.builder()

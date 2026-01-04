@@ -23,8 +23,10 @@ React with Vite and TypeScript for the frontend
 
 ```
 cd api
+docker compose down -v
 docker compose up -d
-docker exec -i apartment-postgres pg_restore -U postgres -d apartment_db --no-owner --no-acl < backup_test.sql
+docker exec -i apartment_postgres pg_restore -U myuser -d apartment_db --no-owner --no-acl < backup_test.sql
+docker exec -i apartment_postgres psql -U myuser -d apartment_db < V1_parking_management.sql
 ```
 
 ### Run the API (BE)
@@ -48,6 +50,21 @@ cd client
 npm i
 npm run dev
 ```
+
+### Run Face Recognition App
+
+When a user accesses a face-recognition-required room, they need to verify their identity.
+
+1. Run the verification system:
+```bash
+conda activate face_recognition
+cd face_recognition
+python -m src.main --mode verify --camera 0
+```
+
+2. Verification Process:
+   - Stand in front of the camera.
+   - Press `v` to check your face (must be previously registered in the system).
 
 ### Access Points
 

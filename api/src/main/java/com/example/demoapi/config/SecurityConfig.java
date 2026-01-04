@@ -41,6 +41,9 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                 // Cho phép Auth
                 .requestMatchers("/api/auth/**").permitAll()
+                // Cho phép health check endpoints
+                .requestMatchers("/api/lpr/health").permitAll()
+                .requestMatchers("/api/parking-pricing/**").permitAll()
                 // --- QUAN TRỌNG NHẤT: CHO PHÉP METHOD OPTIONS ---
                 // Dòng này giúp Preflight Request đi qua mà không cần Token
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()

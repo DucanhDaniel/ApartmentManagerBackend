@@ -1,6 +1,5 @@
 import React, { useState, useMemo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { User, Role } from '../types';
 import {
   Home,
   Users,
@@ -16,8 +15,12 @@ import {
   Banknote,
   Receipt,
   MapPin,
-  LucideIcon
+  LucideIcon,
+  Car,
+  ClipboardList,
+  Activity
 } from 'lucide-react';
+import { Role, User } from '../lib/types';
 
 // Navigation link type definition
 interface NavLink {
@@ -37,12 +40,18 @@ const navigationConfig: NavLink[] = [
   { path: '/list/invoices', label: 'Quản lý hóa đơn', icon: Receipt, roles: [Role.ADMIN] },
   { path: '/list/registrations', label: 'Tạm trú & Tạm vắng', icon: MapPin, roles: [Role.ADMIN] },
   { path: '/list/requests', label: 'Yêu cầu cư dân', icon: Bell, roles: [Role.ADMIN] },
+  // Parking Management - Admin only
+  { path: '/list/vehicle-registrations', label: 'Đăng ký xe', icon: ClipboardList, roles: [Role.ADMIN] },
+  { path: '/list/vehicles', label: 'Quản lý xe', icon: Car, roles: [Role.ADMIN] },
+  { path: '/list/access-logs', label: 'Log ra/vào', icon: Activity, roles: [Role.ADMIN] },
+  { path: '/list/face-access', label: 'Face Access', icon: UserCheck, roles: [Role.ADMIN] },
 
   // Resident-only pages
   { path: '/resident', label: 'Trang chủ', icon: Home, roles: [Role.RESIDENT] },
   { path: '/list/fees', label: 'Danh sách phí', icon: CreditCard, roles: [Role.RESIDENT] },
   { path: '/list/history', label: 'Lịch sử thanh toán', icon: FileText, roles: [Role.RESIDENT] },
   { path: '/owner', label: 'Tạm trú & Tạm vắng', icon: MapPin, roles: [Role.RESIDENT] },
+  { path: '/resident/vehicle-registration', label: 'Đăng ký xe', icon: Car, roles: [Role.RESIDENT] },
   { path: '/profile', label: 'Thông tin cá nhân', icon: Users, roles: [Role.RESIDENT] },
 
   // Shared pages (accessible by multiple roles) - add here if needed
@@ -98,6 +107,7 @@ const Layout: React.FC<LayoutProps> = ({ children, user, onLogout }) => {
           }`}
       >
         <div className="h-16 flex items-center justify-center border-b border-slate-700">
+          <img src="/app/favicon.ico" alt="Bluemoon Logo" className="w-8 h-8 mr-2" />
           <h1 className="text-xl font-bold tracking-wider">BLUEMOON</h1>
         </div>
 
