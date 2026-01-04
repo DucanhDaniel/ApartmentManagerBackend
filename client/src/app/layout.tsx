@@ -44,12 +44,14 @@ const navigationConfig: NavLink[] = [
   { path: '/list/vehicle-registrations', label: 'Đăng ký xe', icon: ClipboardList, roles: [Role.ADMIN] },
   { path: '/list/vehicles', label: 'Quản lý xe', icon: Car, roles: [Role.ADMIN] },
   { path: '/list/access-logs', label: 'Log ra/vào', icon: Activity, roles: [Role.ADMIN] },
+  { path: '/list/face-access', label: 'Face Access', icon: UserCheck, roles: [Role.ADMIN] },
 
   // Resident-only pages
   { path: '/resident', label: 'Trang chủ', icon: Home, roles: [Role.RESIDENT] },
   { path: '/list/fees', label: 'Danh sách phí', icon: CreditCard, roles: [Role.RESIDENT] },
   { path: '/list/history', label: 'Lịch sử thanh toán', icon: FileText, roles: [Role.RESIDENT] },
   { path: '/owner', label: 'Tạm trú & Tạm vắng', icon: MapPin, roles: [Role.RESIDENT] },
+  { path: '/resident/vehicle-registration', label: 'Đăng ký xe', icon: Car, roles: [Role.RESIDENT] },
   { path: '/profile', label: 'Thông tin cá nhân', icon: Users, roles: [Role.RESIDENT] },
 
   // Shared pages (accessible by multiple roles) - add here if needed

@@ -15,10 +15,12 @@ import FeeManager from './app/(dashboard)/admin/fees/page';
 import InvoiceManager from './app/(dashboard)/list/invoices/page';
 import RegistrationManager from './app/(dashboard)/list/registrations/page';
 import ResidentRegistration from './app/(dashboard)/owner/page';
+import ResidentVehicleRegistration from './app/(dashboard)/resident/vehicle-registration/page';
 // Parking Management imports
 import VehicleRegistrationManager from './app/(dashboard)/list/vehicle-registrations/page';
 import VehicleManager from './app/(dashboard)/list/vehicles/page';
 import AccessLogsManager from './app/(dashboard)/list/access-logs/page';
+import FaceAccessPage from './app/(dashboard)/list/face-access/page';
 import { User, Role } from './lib/types';
 import { getCurrentUser, logout } from './lib/authService';
 
@@ -123,6 +125,14 @@ const App: React.FC = () => {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/resident/vehicle-registration"
+            element={
+              <ProtectedRoute user={user} allowedRoles={[Role.RESIDENT]}>
+                <ResidentVehicleRegistration user={user!} />
+              </ProtectedRoute>
+            }
+          />
 
           {/* Admin Routes */}
           <Route
@@ -203,6 +213,14 @@ const App: React.FC = () => {
             element={
               <ProtectedRoute user={user} allowedRoles={[Role.ADMIN]}>
                 <AccessLogsManager />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/list/face-access"
+            element={
+              <ProtectedRoute user={user} allowedRoles={[Role.ADMIN]}>
+                <FaceAccessPage />
               </ProtectedRoute>
             }
           />

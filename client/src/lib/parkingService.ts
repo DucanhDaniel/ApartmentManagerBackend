@@ -574,6 +574,26 @@ export const getVehicleRegistrationById = async (
   return response.json();
 };
 
+export const getRegistrationsByResidentId = async (
+  residentId: number
+): Promise<VehicleRegistration[]> => {
+  const response = await fetch(
+    `${API_BASE_URL}/vehicle-registrations/resident/${residentId}`,
+    {
+      method: "GET",
+      headers: getHeaders(),
+      credentials: "include",
+    }
+  );
+
+  if (!response.ok) {
+    const error = await response.text();
+    throw new Error(error || "Không thể tải danh sách đăng ký của cư dân");
+  }
+
+  return response.json();
+};
+
 export const createVehicleRegistration = async (
   request: CreateVehicleRegistrationRequest
 ): Promise<VehicleRegistration> => {

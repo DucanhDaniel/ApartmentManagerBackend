@@ -24,5 +24,6 @@ public class LoginResponse {
         private String role;
         private String avatar;
         private Integer householdId; // ID căn hộ
+        private Integer residentId;  // ID cư dân
     }
 }

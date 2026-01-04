@@ -24,6 +24,7 @@ export interface User {
   role: Role;
   avatar?: string;
   householdId?: string; // Link to a household if resident
+  residentId?: number;
 }
 
 export interface Household {
@@ -350,12 +351,23 @@ export interface CreateVehicleRegistrationRequest {
   brand?: string;
   model?: string;
   color?: string;
-  ownerName: string;
-  ownerPhone: string;
+  
+  // Backend requires this
+  residentId?: number; 
+  subscriptionType?: SubscriptionType;
+
+  // Admin page uses these
+  ownerName?: string;
+  ownerPhone?: string;
   ownerEmail?: string;
   householdId?: number;
   documentUrl?: string;
   notes?: string;
+  
+  // Images
+  vehicleImageUrl?: string;
+  vehicleRegistrationImageUrl?: string;
+  idCardImageUrl?: string;
 }
 
 export interface ApproveRegistrationRequest {
@@ -370,4 +382,23 @@ export interface CreatePricingRequest {
   description?: string;
   effectiveFrom: string;
   effectiveTo?: string;
+}
+
+export interface FaceRegistration {
+  id: number;
+  userId: string;
+  name: string;
+  imageUrl: string;
+  registeredAt: string;
+}
+
+export interface BuildingAccessLog {
+  id: number;
+  accessPointName: string;
+  userId: string;
+  userName: string;
+  timestamp: string;
+  accessType: 'IN' | 'OUT';
+  success: boolean;
+  snapshotUrl: string;
 }

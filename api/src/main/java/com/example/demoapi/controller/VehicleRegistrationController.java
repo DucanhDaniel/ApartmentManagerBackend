@@ -47,13 +47,13 @@ public class VehicleRegistrationController {
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_OWNER')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_OWNER', 'ROLE_RESIDENT')")
     public ResponseEntity<VehicleRegistrationResponse> getRegistrationById(@PathVariable Long id) {
         return ResponseEntity.ok(registrationService.getRegistrationById(id));
     }
 
     @GetMapping("/resident/{residentId}")
-    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_OWNER')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_OWNER', 'ROLE_RESIDENT')")
     public ResponseEntity<List<VehicleRegistrationResponse>> getRegistrationsByResidentId(
             @PathVariable Integer residentId) {
         return ResponseEntity.ok(registrationService.getRegistrationsByResidentId(residentId));
