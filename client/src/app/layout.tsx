@@ -15,7 +15,10 @@ import {
   Banknote,
   Receipt,
   MapPin,
-  LucideIcon
+  LucideIcon,
+  Car,
+  ClipboardList,
+  Activity
 } from 'lucide-react';
 import { Role, User } from '../lib/types';
 
@@ -37,6 +40,10 @@ const navigationConfig: NavLink[] = [
   { path: '/list/invoices', label: 'Quản lý hóa đơn', icon: Receipt, roles: [Role.ADMIN] },
   { path: '/list/registrations', label: 'Tạm trú & Tạm vắng', icon: MapPin, roles: [Role.ADMIN] },
   { path: '/list/requests', label: 'Yêu cầu cư dân', icon: Bell, roles: [Role.ADMIN] },
+  // Parking Management - Admin only
+  { path: '/list/vehicle-registrations', label: 'Đăng ký xe', icon: ClipboardList, roles: [Role.ADMIN] },
+  { path: '/list/vehicles', label: 'Quản lý xe', icon: Car, roles: [Role.ADMIN] },
+  { path: '/list/access-logs', label: 'Log ra/vào', icon: Activity, roles: [Role.ADMIN] },
 
   // Resident-only pages
   { path: '/resident', label: 'Trang chủ', icon: Home, roles: [Role.RESIDENT] },

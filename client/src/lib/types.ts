@@ -1,21 +1,20 @@
-
 export enum Role {
-  GUEST = 'GUEST',
-  RESIDENT = 'RESIDENT',
-  ADMIN = 'ADMIN'
+  GUEST = "GUEST",
+  RESIDENT = "RESIDENT",
+  ADMIN = "ADMIN",
 }
 
 export enum ApartmentStatus {
-  EMPTY = 'EMPTY',
-  OCCUPIED = 'OCCUPIED',
-  MAINTENANCE = 'MAINTENANCE'
+  EMPTY = "EMPTY",
+  OCCUPIED = "OCCUPIED",
+  MAINTENANCE = "MAINTENANCE",
 }
 
 export enum ApartmentType {
-  NORMAL = 'NORMAL',
-  PENTHOUSE = 'PENTHOUSE',
-  KIOT = 'KIOT',
-  OFFICE = 'OFFICE'
+  NORMAL = "NORMAL",
+  PENTHOUSE = "PENTHOUSE",
+  KIOT = "KIOT",
+  OFFICE = "OFFICE",
 }
 
 export interface User {
@@ -100,7 +99,7 @@ export interface Invoice {
   year: number;
   dueDate: string;
   totalAmount: number;
-  status: 'paid' | 'unpaid';
+  status: "paid" | "unpaid";
   details?: InvoiceDetail[] | null;
 }
 
@@ -120,7 +119,7 @@ export interface Fee {
   name: string;
   amount: number;
   deadline: string;
-  status: 'PENDING' | 'PAID';
+  status: "PENDING" | "PAID";
   householdId: string;
   month: string;
 }
@@ -138,7 +137,7 @@ export interface RequestTicket {
   id: string;
   title: string;
   description: string;
-  status: 'PENDING' | 'APPROVED' | 'REJECTED';
+  status: "PENDING" | "APPROVED" | "REJECTED";
   householdId: string;
   createdAt: string;
   changes?: RequestChange[];
@@ -151,8 +150,8 @@ export interface Transaction {
   feeName: string;
   amount: number;
   date: string;
-  method: 'VNPAY' | 'MOMO' | 'BANKING';
-  status: 'SUCCESS' | 'FAILED';
+  method: "VNPAY" | "MOMO" | "BANKING";
+  status: "SUCCESS" | "FAILED";
 }
 
 export interface StatData {
@@ -163,20 +162,20 @@ export interface StatData {
 
 // --- Registration Types ---
 export enum RegistrationType {
-  TAM_TRU = 'TAM_TRU',
-  TAM_VANG = 'TAM_VANG'
+  TAM_TRU = "TAM_TRU",
+  TAM_VANG = "TAM_VANG",
 }
 
 export enum RegistrationStatus {
-  PENDING = 'PENDING',
-  APPROVED = 'APPROVED',
-  REJECTED = 'REJECTED'
+  PENDING = "PENDING",
+  APPROVED = "APPROVED",
+  REJECTED = "REJECTED",
 }
 
 export interface Registration {
   id: number;
   residentId: number; // Added for editing
-  houseId: number;    // Added for editing
+  houseId: number; // Added for editing
   residentName: string;
   roomNumber: string;
   type: RegistrationType;
@@ -195,4 +194,180 @@ export interface CreateRegistrationRequest {
   endDate: string;
   reason: string;
   note?: string; // Admin note
+}
+
+// === PARKING MANAGEMENT TYPES ===
+
+export enum VehicleType {
+  CAR = "CAR",
+  MOTORBIKE = "MOTORBIKE",
+  BICYCLE = "BICYCLE",
+  ELECTRIC_BIKE = "ELECTRIC_BIKE",
+}
+
+export enum SubscriptionType {
+  MONTHLY = "MONTHLY",
+  QUARTERLY = "QUARTERLY",
+  YEARLY = "YEARLY",
+  VISITOR = "VISITOR",
+}
+
+export enum ParkingRegistrationStatus {
+  PENDING = "PENDING",
+  APPROVED = "APPROVED",
+  REJECTED = "REJECTED",
+}
+
+export interface Vehicle {
+  id: number;
+  licensePlate: string;
+  vehicleType: VehicleType;
+  brand?: string | null;
+  model?: string | null;
+  color?: string | null;
+  ownerName?: string | null;
+  ownerPhone?: string | null;
+  householdId?: number | null;
+  roomNumber?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ParkingCard {
+  id: number;
+  cardNumber: string;
+  vehicleId: number;
+  licensePlate: string;
+  isActive: boolean;
+  issuedAt: string;
+  expiresAt?: string | null;
+}
+
+export interface ParkingSubscription {
+  id: number;
+  vehicleId: number;
+  licensePlate: string;
+  subscriptionType: SubscriptionType;
+  monthlyFee: number;
+  startDate: string;
+  endDate: string;
+  isActive: boolean;
+  createdAt: string;
+}
+
+export interface ParkingAccessLog {
+  id: number;
+  vehicleId?: number | null;
+  licensePlate: string;
+  entryTime: string;
+  exitTime?: string | null;
+  entryImageUrl?: string | null;
+  exitImageUrl?: string | null;
+  parkingFee?: number | null;
+  isPaid: boolean;
+  notes?: string | null;
+}
+
+export interface VehicleRegistration {
+  id: number;
+  vehicleType: VehicleType;
+  licensePlate: string;
+  brand?: string | null;
+  model?: string | null;
+  color?: string | null;
+  ownerName: string;
+  ownerPhone: string;
+  ownerEmail?: string | null;
+  householdId?: number | null;
+  roomNumber?: string | null;
+  documentUrl?: string | null;
+  notes?: string | null;
+  status: ParkingRegistrationStatus;
+  adminNotes?: string | null;
+  processedAt?: string | null;
+  createdAt: string;
+}
+
+export interface ParkingPricing {
+  id: number;
+  vehicleType: VehicleType;
+  subscriptionType: SubscriptionType;
+  price: number;
+  description?: string | null;
+  isActive: boolean;
+  effectiveFrom: string;
+  effectiveTo?: string | null;
+}
+
+// DTO interfaces for create/update operations
+export interface CreateVehicleRequest {
+  licensePlate: string;
+  vehicleType: VehicleType;
+  brand?: string;
+  model?: string;
+  color?: string;
+  ownerName?: string;
+  ownerPhone?: string;
+  householdId?: number;
+}
+
+export interface UpdateVehicleRequest {
+  vehicleType?: VehicleType;
+  brand?: string;
+  model?: string;
+  color?: string;
+  ownerName?: string;
+  ownerPhone?: string;
+  householdId?: number;
+}
+
+export interface CreateParkingCardRequest {
+  vehicleId: number;
+  expiresAt?: string;
+}
+
+export interface CreateSubscriptionRequest {
+  vehicleId: number;
+  subscriptionType: SubscriptionType;
+  monthlyFee: number;
+  startDate: string;
+  endDate: string;
+}
+
+export interface RecordEntryRequest {
+  licensePlate: string;
+  imageUrl?: string;
+}
+
+export interface RecordExitRequest {
+  licensePlate: string;
+  imageUrl?: string;
+}
+
+export interface CreateVehicleRegistrationRequest {
+  vehicleType: VehicleType;
+  licensePlate: string;
+  brand?: string;
+  model?: string;
+  color?: string;
+  ownerName: string;
+  ownerPhone: string;
+  ownerEmail?: string;
+  householdId?: number;
+  documentUrl?: string;
+  notes?: string;
+}
+
+export interface ApproveRegistrationRequest {
+  approved: boolean;
+  adminNotes?: string;
+}
+
+export interface CreatePricingRequest {
+  vehicleType: VehicleType;
+  subscriptionType: SubscriptionType;
+  price: number;
+  description?: string;
+  effectiveFrom: string;
+  effectiveTo?: string;
 }

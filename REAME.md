@@ -23,8 +23,9 @@ React with Vite and TypeScript for the frontend
 
 ```
 cd api
+docker compose down -v
 docker compose up -d
-docker exec -i apartment-postgres pg_restore -U postgres -d apartment_db --no-owner --no-acl < backup_test.sql
+docker exec -i apartment_postgres pg_restore -U myuser -d apartment_db --no-owner --no-acl < backup_test.sql
 ```
 
 ### Run the API (BE)
